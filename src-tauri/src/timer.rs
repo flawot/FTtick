@@ -106,7 +106,7 @@ pub fn start_pomodoro(seconds: u64, app_handle: tauri::AppHandle, state: State<'
                         data.mode = Mode::Focus;
                         data.time = config.focus;
                         data.max_time = config.focus;
-                        data.is_running = false;
+                        data.is_running = true;
                     }
                     Mode::Long => {
                         data.pomodoro = 0;

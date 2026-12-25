@@ -26,16 +26,16 @@ pub fn get_settings(app_handle: tauri::AppHandle) -> SettingsData {
 
     if let Ok(store) = app_handle.store("settings.json") {
         if let Some(val) = store.get("focus").and_then(|v| v.as_u64()) {
-            settings.focus = val;
+            settings.focus = std::cmp::max(val, 3600);
         }
         if let Some(val) = store.get("shortBreak").and_then(|v| v.as_u64()) {
-            settings.short_break = val;
+            settings.short_break = std::cmp::max(val, 3600);
         }
         if let Some(val) = store.get("longBreak").and_then(|v| v.as_u64()) {
-            settings.long_break = val;
+            settings.long_break = std::cmp::max(val, 3600);
         }
         if let Some(val) = store.get("longBreakAfter").and_then(|v| v.as_u64()) {
-            settings.long_break_after = val as u8;
+            settings.long_break_after = std::cmp::max(val, 10) as u8;
         }
     }
 
