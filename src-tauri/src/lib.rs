@@ -42,7 +42,8 @@ pub fn run() {
             timer::reset_pomodoro,
             timer::get_timer_state,
             timer::apply_settings,
-            settings::get_settings
+            settings::get_settings,
+            settings::reset_settings
         ]);
 
     #[cfg(desktop)]
